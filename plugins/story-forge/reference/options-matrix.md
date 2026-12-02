@@ -29,6 +29,7 @@ Legend — **Robustness**: how likely it keeps working over time. **Cost**: quot
 
 | Option | Robustness | Cost | Needs | Breaks when | Choose it if |
 |---|---|---|---|---|---|
+| `browser-bridge` | Medium | None | Claude in Chrome; sessions in the design tool and the tracker; an adapter for the pair (shipped: Figma → Jira Cloud) | Design tool UI changes; extension disconnected | Images are still in the design tool: nothing is downloaded, copied or picked. Real-ticket check: read-only on Jira Cloud (2026-12-01) |
 | `browser-extension` | Medium–high | None | Claude in Chrome connected to the same organization; tracker session in Chrome; images in the session workspace | Extension disconnected or signed out of the tracker | Default: zero clicks, no tokens, no network allowlist. Verified on Jira Cloud (2026-11-25) |
 | `api-token` | High | None | Token with write scope in env; network allowlist reaching the tracker | Token expires, policy forbids tokens, or the network blocks the tracker | You can create a personal token and Claude's network reaches the tracker |
 | `browser-session` | Medium | User clicks every story | App browser, signed in; user selects files | Same-origin API blocked; UI changes | Fallback when the extension is not connected |

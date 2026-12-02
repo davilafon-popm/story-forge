@@ -2,9 +2,13 @@
 
 **Write near-final user stories from requirements and designs — in any language, with any tracker, wiki and design tool.**
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.2.0)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.3.0)
 
 story-forge is a method for product owners, packaged as a Claude plugin. It turns a ticket, its requirement page and its design into a detailed user story with numbered acceptance criteria, named services, one design image per criterion and your team's standards applied. Then it reviews the story, publishes it into the ticket you name, and learns from each sprint's bugs.
+
+## What's new in 0.3.0
+
+**Images go straight from the design tool to the ticket.** With Claude in Chrome, story-forge exports each screen in the design tab and sends it to the ticket tab, which uploads and embeds it: nothing is downloaded, copied or picked (shipped adapter: Figma → Jira Cloud). Publishing is also safer: the previous description is backed up, a concurrent edit stops the write, and a story only counts as published when every image is embedded exactly once. Details: [docs/image-upload.md](docs/image-upload.md).
 
 ## What's new in 0.2.0
 

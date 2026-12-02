@@ -2,9 +2,13 @@
 
 **Historias de usuario casi finales a partir de requerimientos y diseños — en cualquier idioma y con cualquier gestor de tickets, wiki y herramienta de diseño.**
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.2.0)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.3.0)
 
 story-forge es un método para product owners, empaquetado como plugin de Claude. Convierte un ticket, su requerimiento y su diseño en una historia detallada con criterios de aceptación numerados, servicios nombrados, una imagen del diseño bajo cada criterio y los estándares de tu equipo aplicados. Después la revisa, la publica en el ticket que indiques y aprende de los bugs de cada sprint.
+
+## Novedades de 0.3.0
+
+**Las imágenes van directo de la herramienta de diseño al ticket.** Con Claude in Chrome, story-forge exporta cada pantalla en la pestaña del diseño y la envía a la pestaña del ticket, que la sube y la inserta: no se descarga, copia ni selecciona nada (adaptador incluido: Figma → Jira Cloud). La publicación también es más segura: se respalda la descripción anterior, una edición simultánea detiene la escritura y una historia solo cuenta como publicada cuando cada imagen está insertada exactamente una vez. Detalles: [docs/image-upload.es.md](docs/image-upload.es.md).
 
 ## Novedades de 0.2.0
 

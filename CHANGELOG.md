@@ -2,6 +2,19 @@
 
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## 0.3.0 — 2026-12-02
+
+### Added
+
+- **Images straight from the design tool to the ticket (`browser-bridge`).** With Claude in Chrome, the screens are exported in the design tab and sent to the ticket tab with `postMessage`; the ticket tab uploads and embeds them. Nothing is downloaded, copied or picked. Shipped adapter: Figma → Jira Cloud (`sf-design-reader/scripts/browser_export_helpers.js` + new `sf-publish/scripts/tracker_bridge_jira.js`). The ticket tab accepts only the design tool's origin, `NN-description.png` names and real PNG files, and never uploads a name twice.
+- **Safety around the write** in sf-publish, for every strategy: back up the previous description to the user's folder, stop if the ticket's `updated` changed (concurrent edit), verify that every attachment is embedded exactly once before reporting success, and delete image copies from the session.
+
+### Changed
+
+- Browser helpers return `ok` (`__progress`, `__sendAll`, `__upload`, `__verify`); a step with `ok: false` is not done. The tracker script fails with a clear message when the session expired (HTTP 401/403).
+- Export format: a frame switched from PDF/JPG/SVG to PNG is restored to its original format right after exporting (`__restore`; `formatNotRestored` must end empty).
+- Default order of `publishing.images_inline`: `browser-bridge`, `browser-extension`, `api-token`, `browser-session`, `wiki-page`, `manual`. Updated: sf-publish, tracker-publisher, Figma reference, Jira tracker notes, options matrix, profile template, example profile, image-upload and getting-started guides.
+
 ## 0.2.0 — 2026-11-26
 
 ### Added

@@ -39,16 +39,18 @@ python scripts/figma_rest.py limits                        # calls made today an
 
 Uses Figma's own Export inside the app browser (Claude Browser or Claude in Chrome) with the user's session. No quota, nothing downloaded to the computer: export blobs are captured inside the page. Needs the link of the section in the original file.
 
-**Warn the user first:** they must sign in themselves; if a frame's export setting is PDF, it will be switched to PNG (an export setting of the shared file, not the design). Do a one-screen test and show it before exporting the rest.
+**Warn the user first:** they must sign in themselves; if a frame's export setting is PDF, it is switched to PNG to export and restored right after (an export setting of the shared file, not the design). Do a one-screen test and show it before exporting the rest.
 
 1. Open the section link; set the viewport to 1440×900.
 2. Inject `scripts/browser_export_helpers.js` whole with the page-script tool (once per page load; re-inject after navigating).
 3. Select the section, press Enter (selects children and expands the layer tree), run `await __list()` → `[id, name]` without notes or connectors.
 4. Map screens to criteria keys `[["NN-description", "<id>"], …]`. Many screens share a name: match by order with the design summary and confirm with the contact sheet.
-5. `__batch(list)` runs in the background; poll `__progress()` every 10–20 s until `finished: true`; re-run `__batch` for keys with errors.
+5. `__batch(list)` runs in the background; poll `__progress()` every 10–20 s until `finished: true` and `ok: true`; re-run `__batch` for keys with errors.
 6. Fetch each image with **one** page-script call per key: `__fetch("NN-description")`. Never several per call: combined output gets truncated and images arrive corrupted.
 7. Decode: `python -I scripts/decode_captures.py --output <folder> --contact-sheet <result files>`. It validates each PNG, extracts the largest PNG when Figma returned a ZIP, and creates `_contact-sheet.png`.
-8. Save PNGs to `design.images_folder`; restore the viewport; report `formatChanged` (frames whose export format changed).
+8. Save PNGs to `design.images_folder`; restore the viewport; confirm `formatNotRestored` is empty (frames switched to PNG are restored to their original format automatically; `restored` lists them).
+
+**Straight to the ticket:** with Claude in Chrome, skip steps 6–8 and use the bridge (`__bridge` + `__sendAll`), described in sf-publish under "Bridge from the design tool".
 
 **If the layer panel does not respond:** export the whole section once and crop each screen with a canvas in the page.
 
