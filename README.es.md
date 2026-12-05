@@ -2,9 +2,13 @@
 
 **Historias de usuario casi finales a partir de requerimientos y diseños — en cualquier idioma y con cualquier gestor de tickets, wiki y herramienta de diseño.**
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (0.3.0)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (story-forge 0.4.0 · story-audit 0.1.0)
 
 story-forge es un método para product owners, empaquetado como plugin de Claude. Convierte un ticket, su requerimiento y su diseño en una historia detallada con criterios de aceptación numerados, servicios nombrados, una imagen del diseño bajo cada criterio y los estándares de tu equipo aplicados. Después la revisa, la publica en el ticket que indiques y aprende de los bugs de cada sprint.
+
+## Novedades: story-audit 0.1.0 y story-forge 0.4.0
+
+**Un segundo plugin audita las historias, y lo que encuentra mejora las siguientes.** `story-audit` revisa una historia, una funcionalidad repartida en varias historias y sprints de un mismo canal, y la misma funcionalidad en móvil y web; puntúa las historias con una fórmula fija e indica qué hallazgos de QA vinieron de las historias. Sus lecciones van a un registro de hallazgos que el redactor de story-forge lee antes de escribir. Cada plugin funciona por separado. Detalles: [docs/integration.es.md](docs/integration.es.md) y [plugins/story-audit/README.md](plugins/story-audit/README.md).
 
 ## Novedades de 0.3.0
 
@@ -85,6 +89,8 @@ Esa sola línea funciona en Claude Code 2.1.275 o posterior. En versiones anteri
 **Claude (Cowork / escritorio)**: comprime la carpeta `plugins/story-forge` (su contenido en la raíz del zip), cámbiale el nombre a `story-forge.plugin` y agrégalo como plugin. Tu organización también puede distribuirlo desde su catálogo.
 
 El plugin necesita su carpeta completa (plantillas, base de conocimiento, referencias): no se admite subir skills sueltas.
+
+**story-audit** (opcional, funciona solo): `/plugin install story-audit --marketplace davilafon-popm/story-forge`, o comprime `plugins/story-audit` como `story-audit.plugin` para Cowork. Luego di "audita la historia ABC-123" o "audita la épica ABC-10 en móvil".
 
 Luego di "configura story-forge". La skill `sf-setup` hace unas preguntas y escribe tu perfil. Guía paso a paso: [docs/getting-started.es.md](docs/getting-started.es.md).
 

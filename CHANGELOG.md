@@ -2,6 +2,21 @@
 
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## story-audit 0.1.0 and story-forge 0.4.0 — 2026-12-05
+
+### Added
+
+- **New plugin `story-audit`** in the same marketplace, installable on its own: `sa-audit` (entry point), `sa-story` (one story), `sa-feature` (a feature across stories and sprints in one channel), `sa-channels` (mobile vs web: contradiction, accepted difference or unverified) and `sa-findings` (findings registry). Subagents `audit-collector` (Haiku), `story-auditor` (Opus, isolated from the writer) and `qa-classifier` (Haiku). Fixed-formula score in `scripts/score.py` (blocks 25 · fix 8 · suggestion 2; any blocking finding fails) with tests.
+- **Findings registry** (`reference/findings-format.md`, identical in both plugins and checked by a test): candidate → approved → rule → retired, "applies when", promotion after `audit.promote_after` repeats, Product Owner approval for every status change.
+- [docs/integration.md](docs/integration.md) ([español](docs/integration.es.md)): how the two plugins work separately and together.
+
+### Changed (story-forge 0.4.0)
+
+- The source reader loads approved lessons that apply to the story and a brief of sibling stories (and the other channel); the writer lists "Previous findings applied" in the draft (not published); `sf-lint` adds checks 17 (approved lessons handled), 18 (channel purity) and 19 (no internal contradictions).
+- `sf-retro` and `sf-write-story` add candidate lessons to the registry when one is configured, so knowledge-base rules come from a single, approved path.
+- Profile template: `channels`, `findings`, `tracker.qa`, `knowledge_base.accepted_differences`, `audit` and routing for the audit subagents. `sf-setup` asks about channels and the registry.
+- Repository tools validate every plugin under `plugins/` and their marketplace versions.
+
 ## 0.3.0 — 2026-12-02
 
 ### Added

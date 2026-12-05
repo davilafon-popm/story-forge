@@ -47,6 +47,7 @@ Suggested adjustments to the skills: …
 
    Write each rule in the page's format: a short name that is unique in the page, one or two sentences, status and origin tickets.
 6. **Apply only what is approved**, following `governance.kb_changes` in the profile: with `po` (default) the Product Owner's approval is enough; with `organization`, deliver the proposal for `governance.approver` and change nothing until the Product Owner confirms it was approved. Apply only in the market's knowledge base, preserving the rest of the page and updating its "last updated" date. No comments in the tracker; no story edits unless the user names a ticket.
+   **With a findings registry** (`markets[].findings.location`): write story gaps, rules not applied and repeated story corrections as `candidate` lessons in the registry (format and lifecycle in `reference/findings-format.md`: search for repeats first, increase Repeats, never approve on your own). Rules still go to the knowledge base only through promotion, so there is a single path and a single approval.
 7. **Close** with links to updated pages, rules left To-be-defined, and how many bugs of the period the new rules would have prevented.
 
 If `ai_mentions_allowed` is false, nothing written mentions Claude or AI tools.

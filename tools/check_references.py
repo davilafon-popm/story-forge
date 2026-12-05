@@ -10,17 +10,18 @@ import re
 import sys
 
 root = pathlib.Path(__file__).resolve().parents[1]
-plugin = root / "plugins" / "story-forge"
-PLUGIN_DIRS = ("templates/", "knowledge-base/", "reference/", "skills/", "agents/")
+plugins = sorted(p for p in (root / "plugins").iterdir() if (p / ".claude-plugin").exists())
 errors = []
 
-code_path = re.compile(r"`((?:templates|knowledge-base|reference|skills|agents)/[^`\s<>{}*]+)`")
-for f in list(plugin.rglob("*.md")):
-    text = f.read_text(encoding="utf-8")
-    for m in code_path.finditer(text):
-        target = m.group(1).rstrip(".,;:)")
-        if not (plugin / target).exists():
-            errors.append(f"{f.relative_to(root)}: `{target}` not found under plugins/story-forge/")
+code_path = re.compile(r"`((?:templates|knowledge-base|reference|skills|agents|scripts)/[^`\s<>{}*]+)`")
+for plugin in plugins:
+    for f in list(plugin.rglob("*.md")):
+        text = f.read_text(encoding="utf-8")
+        for m in code_path.finditer(text):
+            target = m.group(1).rstrip(".,;:)")
+            skill_dir = next((d for d in f.parents if d.parent.name == "skills"), None)
+            if not (plugin / target).exists() and not (skill_dir and (skill_dir / target).exists()):
+                errors.append(f"{f.relative_to(root)}: `{target}` not found under plugins/{plugin.name}/")
 
 md_link = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 for f in root.rglob("*.md"):

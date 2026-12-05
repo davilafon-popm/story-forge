@@ -32,7 +32,9 @@ Ask in one round with multiple-choice questions where possible. Detect before as
 5. Market data stories must use (support phone, ID document, currencies, geographic catalogs).
 6. Fallback strategies: show the default ordered lists from the template for design text, design images, inline images in the tracker and web research, and ask which to remove. Explain in one line the trade-off of each option (see `reference/options-matrix.md`).
 7. Subagents and model routing: keep defaults or change.
-8. Knowledge-base changes: does the Product Owner approve them (`po`, default) or does the organization require another approver (`organization` plus who)? See `GOVERNANCE.md` at the repository root.
+8. Channels: does each feature have separate stories per channel (for example mobile and web)? If so, how to tell them apart (tracker component or title prefix) and each channel's design file.
+9. Learning loop: where the findings registry lives per market (a page next to the knowledge base, or a file), shared with story-audit; empty to skip. Format: `reference/findings-format.md`.
+10. Knowledge-base changes: does the Product Owner approve them (`po`, default) or does the organization require another approver (`organization` plus who)? See `GOVERNANCE.md` at the repository root.
 
 ## Verification
 

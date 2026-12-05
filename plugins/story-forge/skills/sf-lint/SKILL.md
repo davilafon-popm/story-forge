@@ -40,6 +40,12 @@ Story quality
 15. INVEST: independent, negotiable, valuable, estimable, small, testable. Over ~20 criteria or two distinct flows → propose a split. (Suggestion)
 16. If `ai_mentions_allowed` is false: no mention of Claude or AI tools. (Blocks)
 
+Learning loop and channels
+
+17. Every `approved` lesson of the market's findings registry whose "Applies when" matches the story is handled in some criterion (`reference/findings-format.md`). (Fix)
+18. With `channels` in the profile: the story uses its own channel's actor, controls, design file and title prefix; nothing from the other channel. (Blocks)
+19. No criterion contradicts another criterion, the description or the out-of-scope list; no struck-through or duplicated criteria. (Blocks)
+
 ## Output
 
 ```
@@ -48,7 +54,7 @@ Lint [KEY or "draft"] — [Market] — N blocks · M fix · K suggestions
 | # | Criterion | Rule | Severity | Finding | Proposed fix |
 ```
 
-If nothing blocks, say so in one line. Do not edit the ticket: return findings to the writer or the user. If the same finding appears in several stories, propose a new rule for the market's knowledge base (with approval).
+If nothing blocks, say so in one line. Do not edit the ticket: return findings to the writer or the user. If the same finding appears in several stories, add it as a `candidate` lesson to the market's findings registry when one is configured (story-audit's `sa-findings` manages approval and promotion); otherwise propose a new rule for the market's knowledge base (with approval).
 
 ## Delegation
 

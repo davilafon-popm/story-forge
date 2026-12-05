@@ -45,6 +45,11 @@ markets:
         default: ABC
       story_type: Story
       epic_type: Epic
+      qa:                         # optional: how QA reviews and bugs are recognized (story-audit, sf-retro)
+        review_types: []
+        review_title_pattern: ""
+        bug_types: [Bug]
+        link_type: ""
 
     wiki:
       tool: confluence            # confluence | notion | sharepoint | google-docs | repo | other
@@ -58,6 +63,19 @@ markets:
       standard_behaviors: ""
       flow_source_map: ""         # where each flow's requirement and design live
       market_profile: ""          # optional page with the market data below, if kept in the wiki
+      accepted_differences: ""    # optional: table of accepted mobile ↔ web differences (used by story-audit)
+
+    channels:                     # optional: delivery channels with their own stories (e.g. mobile and web)
+      - id: mobile
+        detect_by: { component: "", title_prefix: "" }   # tracker component or title prefix of the channel's stories
+        design_file: ""                                  # design file of this channel
+      - id: web
+        detect_by: { component: "", title_prefix: "" }
+        design_file: ""
+
+    findings:                     # findings registry shared with story-audit (reference/findings-format.md)
+      storage: wiki               # wiki | repo | local
+      location: ""                # page id/URL or file path; empty = lessons are not kept
 
     design:
       tool: figma                 # figma | penpot | sketch | adobe-xd | other
@@ -85,6 +103,13 @@ markets:
 governance:                       # see GOVERNANCE.md
   kb_changes: po                  # po = the Product Owner approves changes | organization = needs the approver below
   approver: ""                    # role or group that approves when kb_changes is organization
+
+audit:                            # used by story-audit and by the learning loop
+  weights: { blocks: 25, fix: 8, suggestion: 2 }
+  promote_after: 3                # repeats before an approved lesson is proposed as a rule
+  reports:
+    storage: wiki                 # wiki | repo | local
+    location: ""
 
 publishing:
   write_to_tracker: on-request    # on-request = only when the user names the ticket | never
@@ -114,3 +139,6 @@ agents:
     tracker_publisher: haiku
     bug_classifier: haiku
     web_researcher: sonnet
+    audit_collector: haiku        # story-audit subagents (ignored if story-audit is not installed)
+    story_auditor: opus
+    qa_classifier: haiku

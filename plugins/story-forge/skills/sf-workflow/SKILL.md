@@ -41,14 +41,14 @@ Run in parallel (launch in the same message): steps 1 and 2; and step 4 for diff
 ## Sequence
 
 0. **Precheck.** If there is a scope difference, ask the single question and wait before launching subagents.
-1. **Sources (subagent).** Ticket and subtasks; requirement (only the flow's and variant's sections); applicable R and H rules of the market; services inventory; precedent story; design summary of the flow's screens. Ask for the "context package" format.
+1. **Sources (subagent).** Ticket and subtasks; requirement (only the flow's and variant's sections); applicable R and H rules of the market; approved lessons from the findings registry and the feature brief (sibling stories, other channel); services inventory; precedent story; design summary of the flow's screens. Ask for the "context package" format.
 2. **Images (subagent, in parallel).** With the screen list, export and decode PNGs using the market's image strategies. If a session or file selection is needed, the subagent stops and you ask the user.
 3. **Decisions.** With the package and the contact sheet, apply the decision policy: decisions table and blocking questions (max per profile). Ask them all together and wait.
 4. **Draft (subagent).** Exact scope, context package, confirmed decisions, image → criterion table, template and language.
 5. **Review (subagent).** sf-lint checklist. Fix blocking and fix-level findings yourself; do not re-commission the whole draft for local changes.
 6. **Delivery.** Story, image → criterion table, decisions, open questions, lint summary.
 7. **Publish (subagent).** Only if the user names the ticket. sf-publish strategies.
-8. **Learn.** Propose new rules for the market's knowledge base only; write after approval.
+8. **Learn.** With a findings registry, add candidate lessons there; otherwise propose new rules for the market's knowledge base. Write only after approval. To audit stories already in the tracker, use story-audit's `sa-audit`.
 
 ## Usage log
 

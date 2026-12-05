@@ -49,7 +49,8 @@ Invariant rules:
 - Rules **To be defined** are not invented: if the story needs them, they go to the blocking questions with the rule's proposal as the recommended answer.
 - A behavior different from the standard is declared: "Exception to rule *<name>*: …" (rule *Declare exceptions*).
 - Always define the edges: empty data, connection or service errors, limit values (rule *Define the edges*).
-- New rule candidates: when a correction will repeat in other stories, propose the rule (text, page, section, origin ticket) for the **story's market** knowledge base only. Write it only after approval, without altering the rest of the page, and update its "last updated" date.
+- **Previous findings:** if the market has a findings registry, apply the `approved` lessons that match the story (they arrive in the context package) and list them in the draft's "Previous findings applied" table (not published). Stay consistent with the feature brief of sibling stories and of the other channel.
+- New rule candidates: when a correction will repeat in other stories, propose the rule (text, page, section, origin ticket) for the **story's market** knowledge base only — or, when a findings registry is configured, add it there as a `candidate` lesson. Write it only after approval, without altering the rest of the page, and update its "last updated" date.
 
 ## Format
 

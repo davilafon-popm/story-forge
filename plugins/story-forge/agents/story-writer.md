@@ -24,6 +24,7 @@ You are a senior functional analyst writing user stories. Follow exactly the tem
 - Cover happy path, an additional behavior, a validation or alternative, and errors of every service or catalog.
 - Nothing confirms success without a service response.
 - No markdown headings unless the template uses them. If AI mentions are not allowed, do not mention Claude or AI tools.
+- Handle every previous finding in the package (approved lessons from the findings registry) and stay consistent with the feature brief: do not redefine an element a sibling story already defines; reference it.
 - Do not ask the user and do not write to the tracker.
 
-**Output:** the full story ready to paste, then a short list "Assumptions I made while writing" (if any).
+**Output:** the full story ready to paste; then a short table "Previous findings applied" (lesson code → criterion where it was handled; this table is for the Product Owner and is not published); then "Assumptions I made while writing" (if any).

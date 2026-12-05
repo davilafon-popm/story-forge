@@ -11,10 +11,20 @@ except ImportError:
     sys.exit("pip install pyyaml")
 
 root = pathlib.Path(__file__).resolve().parents[1]
-plugin = root / "plugins" / "story-forge"
+plugins = sorted(p for p in (root / "plugins").iterdir() if (p / ".claude-plugin" / "plugin.json").exists())
 errors = []
 
-for mf in [root / ".claude-plugin" / "marketplace.json", plugin / ".claude-plugin" / "plugin.json"]:
+market = json.loads((root / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+listed = {e["name"]: e for e in market.get("plugins", [])}
+for plugin in plugins:
+    meta = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    entry = listed.get(meta["name"])
+    if not entry:
+        errors.append(f"{plugin.name}: not listed in marketplace.json")
+    elif entry.get("version") != meta.get("version"):
+        errors.append(f"{plugin.name}: version {meta.get('version')} != marketplace {entry.get('version')}")
+
+for mf in [root / ".claude-plugin" / "marketplace.json"] + [p / ".claude-plugin" / "plugin.json" for p in plugins]:
     try:
         data = json.loads(mf.read_text(encoding="utf-8"))
         if not re.fullmatch(r"[a-z0-9-]+", data.get("name", "")):
@@ -30,7 +40,7 @@ def frontmatter(path):
     return yaml.safe_load(text.split("---\n", 2)[1])
 
 
-for skill in sorted((plugin / "skills").iterdir()):
+for skill in sorted(s for p in plugins for s in (p / "skills").iterdir()):
     f = skill / "SKILL.md"
     try:
         fm = frontmatter(f)
@@ -42,7 +52,7 @@ for skill in sorted((plugin / "skills").iterdir()):
     except Exception as e:
         errors.append(f"{f}: {e}")
 
-for agent in sorted((plugin / "agents").glob("*.md")):
+for agent in sorted(a for p in plugins for a in (p / "agents").glob("*.md")):
     try:
         fm = frontmatter(agent)
         for k in ("name", "description", "model", "color"):
