@@ -2,7 +2,7 @@
 
 [Español](integration.es.md) · Added in story-forge 0.4.0 / story-audit 0.1.0
 
-This repository publishes two plugins in one marketplace. Install one, the other, or both.
+story-forge and story-audit live in separate repositories ([story-forge](https://github.com/davilafon-popm/story-forge), [story-audit](https://github.com/davilafon-popm/story-audit)). Install one, the other, or both; story-forge's marketplace lists both, and story-audit also has its own (`/plugin marketplace add davilafon-popm/story-audit`).
 
 | You want to | Install | You get |
 | --- | --- | --- |
@@ -20,8 +20,8 @@ This repository publishes two plugins in one marketplace. Install one, the other
 Three things, all optional and owned by the team, not by either plugin:
 
 1. **The team profile** (`story-forge.profile.yaml`). story-audit reads the same file. The sections only one plugin needs are ignored by the other (`publishing` by story-audit; `audit` by story-forge).
-2. **The check catalog** (`reference/check-catalog.md`, identical in both plugins): story-forge's lint runs its "draft" checks and story-audit runs all of them, with the same IDs.
-3. **The findings registry**, one per market (`markets[].findings`), with the format in `reference/findings-format.md`. Both plugins carry an identical copy of that file; a test keeps them equal.
+2. **The check catalog** (`reference/check-catalog.md`, identical in both repositories): story-forge's lint runs its "draft" checks and story-audit runs all of them, with the same IDs.
+3. **The findings registry**, one per market (`markets[].findings`), with the format in `reference/findings-format.md`. Both plugins carry an identical copy of that file; `tools/check_shared_contracts.py` in each repository keeps them equal.
 
 ## The loop
 

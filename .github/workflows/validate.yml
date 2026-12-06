@@ -28,6 +28,8 @@ jobs:
         run: python tools/validate_plugin.py
       - name: Paths and links
         run: python tools/check_references.py
+      - name: Shared contracts with story-audit
+        run: python tools/check_shared_contracts.py --strict
       - name: Sensitive data scan
         run: python tools/sanitize_check.py
       - name: Python lint

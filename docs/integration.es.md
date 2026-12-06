@@ -2,7 +2,7 @@
 
 [English](integration.md) · Nuevo en story-forge 0.4.0 / story-audit 0.1.0
 
-Este repositorio publica dos plugins en un mismo marketplace. Puedes instalar uno, el otro o los dos.
+story-forge y story-audit viven en repositorios separados ([story-forge](https://github.com/davilafon-popm/story-forge), [story-audit](https://github.com/davilafon-popm/story-audit)). Puedes instalar uno, el otro o los dos; el marketplace de story-forge ofrece ambos, y story-audit tiene además el suyo (`/plugin marketplace add davilafon-popm/story-audit`).
 
 | Quieres | Instala | Obtienes |
 | --- | --- | --- |
@@ -20,8 +20,8 @@ Este repositorio publica dos plugins en un mismo marketplace. Puedes instalar un
 Tres cosas, todas opcionales y de tu equipo, no de un plugin:
 
 1. **El perfil del equipo** (`story-forge.profile.yaml`). story-audit lee el mismo archivo. Las secciones que solo usa un plugin las ignora el otro.
-2. **El catálogo de chequeos** (`reference/check-catalog.md`, idéntico en los dos plugins): el lint de story-forge corre los chequeos de "borrador" y story-audit los corre todos, con los mismos identificadores.
-3. **El registro de hallazgos**, uno por mercado (`markets[].findings`), con el formato de `reference/findings-format.md`. Los dos plugins llevan una copia idéntica de ese archivo y una prueba verifica que sigan iguales.
+2. **El catálogo de chequeos** (`reference/check-catalog.md`, idéntico en los dos repositorios): el lint de story-forge corre los chequeos de "borrador" y story-audit los corre todos, con los mismos identificadores.
+3. **El registro de hallazgos**, uno por mercado (`markets[].findings`), con el formato de `reference/findings-format.md`. Los dos plugins llevan una copia idéntica de ese archivo y `tools/check_shared_contracts.py`, en cada repositorio, verifica que sigan iguales.
 
 ## El ciclo
 

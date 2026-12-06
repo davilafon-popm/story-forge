@@ -1,6 +1,6 @@
 # Findings registry format (v1)
 
-> This file is shared, word for word, by story-forge and story-audit (`reference/findings-format.md` in each plugin). A test in the repository keeps both copies identical. Change both or neither.
+> This file is shared, word for word, by story-forge and story-audit (`reference/findings-format.md` in each plugin). Each repository (story-forge and story-audit) checks that its copy matches the other one (`tools/check_shared_contracts.py`, run in CI). Change both or neither.
 
 The findings registry is the memory that connects auditing and writing. Audits, sprint retros and the Product Owner's own corrections add **candidate** lessons; the Product Owner approves them; writers read the **approved** lessons that apply before drafting the next story. A lesson that repeats is promoted to a rule of the market's knowledge base.
 

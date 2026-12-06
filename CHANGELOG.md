@@ -2,6 +2,12 @@
 
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## story-forge 0.5.1 — 2026-12-06 · story-audit moves to its own repository
+
+- story-audit now lives in [davilafon-popm/story-audit](https://github.com/davilafon-popm/story-audit). This marketplace lists it with a GitHub source, so `/plugin install story-audit@story-forge` keeps working.
+- `tools/check_shared_contracts.py` (strict in CI) compares the shared check catalog and findings registry format with story-audit's copies; the cross-plugin tests moved with story-audit.
+- story-forge 0.5.1: only the header of the two shared files changed.
+
 ## story-audit 0.2.0 and story-forge 0.5.0 — 2026-12-06
 
 Changes from the first real pilot (one story, two QA reviews) and its evaluation.

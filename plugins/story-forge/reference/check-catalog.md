@@ -1,6 +1,6 @@
 # Check catalog (v1)
 
-> This file is shared, word for word, by story-forge and story-audit (`reference/check-catalog.md` in each plugin). A test in the repository keeps both copies identical. Change both or neither. Check IDs are stable: never renumber or reuse an ID; retire it instead.
+> This file is shared, word for word, by story-forge and story-audit (`reference/check-catalog.md` in each plugin). Each repository (story-forge and story-audit) checks that its copy matches the other one (`tools/check_shared_contracts.py`, run in CI). Change both or neither. Check IDs are stable: never renumber or reuse an ID; retire it instead.
 
 Every finding, lint result, lesson and audit record cites the check ID, so a finding from the writer's lint and one from the audit can be compared.
 

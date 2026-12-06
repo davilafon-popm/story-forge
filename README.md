@@ -2,13 +2,17 @@
 
 **Write near-final user stories from requirements and designs — in any language, with any tracker, wiki and design tool.**
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.5.0 · story-audit 0.2.0)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.5.1 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.2.0)
 
 story-forge is a method for product owners, packaged as a Claude plugin. It turns a ticket, its requirement page and its design into a detailed user story with numbered acceptance criteria, named services, one design image per criterion and your team's standards applied. Then it reviews the story, publishes it into the ticket you name, and learns from each sprint's bugs.
 
-## What's new: story-audit 0.1.0 and story-forge 0.4.0
+## What's new: story-audit has its own repository
 
-**A second plugin audits stories, and what it finds improves the next ones.** `story-audit` checks one story, a feature split across stories and sprints in one channel, and the same feature in mobile and web; it scores stories with a fixed formula and tells which QA findings came from the stories. Its lessons go to a findings registry that story-forge's writer reads before drafting. Each plugin works alone. Details: [docs/integration.md](docs/integration.md) and [plugins/story-audit/README.md](plugins/story-audit/README.md).
+story-audit now lives in [davilafon-popm/story-audit](https://github.com/davilafon-popm/story-audit). This marketplace still lists it and installs it from there. Both repositories share the check catalog and the findings registry format, and a check in each one keeps the copies identical.
+
+## story-audit 0.1.0 and story-forge 0.4.0
+
+**A second plugin audits stories, and what it finds improves the next ones.** `story-audit` checks one story, a feature split across stories and sprints in one channel, and the same feature in mobile and web; it scores stories with a fixed formula and tells which QA findings came from the stories. Its lessons go to a findings registry that story-forge's writer reads before drafting. Each plugin works alone. Details: [docs/integration.md](docs/integration.md) and the [story-audit repository](https://github.com/davilafon-popm/story-audit).
 
 ## What's new in 0.3.0
 
@@ -90,7 +94,7 @@ That single line works on Claude Code 2.1.275 or later. On older versions, use t
 
 The plugin needs its whole folder (templates, knowledge base, references): uploading single skills on their own is not supported.
 
-**story-audit** (optional, works alone): `/plugin install story-audit --marketplace davilafon-popm/story-forge`, or zip `plugins/story-audit` as `story-audit.plugin` for Cowork. Then say "audit story ABC-123" or "audit epic ABC-10 in mobile".
+**story-audit** (optional, works alone): `/plugin install story-audit --marketplace davilafon-popm/story-forge`, or `/plugin marketplace add davilafon-popm/story-audit`; for Cowork, download [story-audit](https://github.com/davilafon-popm/story-audit) as a zip renamed `story-audit.plugin`. Then say "audit story ABC-123" or "audit epic ABC-10 in mobile".
 
 Then say "set up story-forge". The `sf-setup` skill asks a few questions and writes your profile. Step-by-step guide: [docs/getting-started.md](docs/getting-started.md).
 
@@ -98,7 +102,6 @@ Then say "set up story-forge". The `sf-setup` skill asks a few questions and wri
 
 ```
 plugins/story-forge/        writing plugin: skills, agents, templates, starter knowledge base, reference
-plugins/story-audit/        audit plugin: story, feature and channel audits, findings registry, scoring
 profiles/examples/          fictional team profiles
 examples/                   fictional inputs + expected stories (evaluation cases)
 docs/                       architecture, getting started, image upload, privacy
