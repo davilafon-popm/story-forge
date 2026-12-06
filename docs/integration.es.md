@@ -17,10 +17,11 @@ Este repositorio publica dos plugins en un mismo marketplace. Puedes instalar un
 
 ## Qué comparten
 
-Dos cosas, las dos opcionales y de tu equipo, no de un plugin:
+Tres cosas, todas opcionales y de tu equipo, no de un plugin:
 
 1. **El perfil del equipo** (`story-forge.profile.yaml`). story-audit lee el mismo archivo. Las secciones que solo usa un plugin las ignora el otro.
-2. **El registro de hallazgos**, uno por mercado (`markets[].findings`), con el formato de `reference/findings-format.md`. Los dos plugins llevan una copia idéntica de ese archivo y una prueba verifica que sigan iguales.
+2. **El catálogo de chequeos** (`reference/check-catalog.md`, idéntico en los dos plugins): el lint de story-forge corre los chequeos de "borrador" y story-audit los corre todos, con los mismos identificadores.
+3. **El registro de hallazgos**, uno por mercado (`markets[].findings`), con el formato de `reference/findings-format.md`. Los dos plugins llevan una copia idéntica de ese archivo y una prueba verifica que sigan iguales.
 
 ## El ciclo
 

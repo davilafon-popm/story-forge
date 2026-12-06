@@ -9,21 +9,29 @@ Result: <N> stories · <passing>/<N> pass · mean score <x> · QA points due to 
 
 1. Summary (3 lines: what is wrong, what to fix first, what to decide)
 
-2. Findings
-| # | Level | Story / criterion | Type | Severity | Confidence | Finding (quote both sides for contradictions) | Proposed fix |
+2. Top causes (max 5, highest impact first)
+| Cause | Check | Severity | Stories / criteria | One line |
 
-3. Decisions needed
+3. Findings
+| # | Check | Story / criterion | Cause | Type | Severity | Confidence | Finding (quote both sides for contradictions) | Proposed fix |
+
+4. Decisions needed
 | # | Question | Recommendation |
 
-4. QA attribution
-| QA item | Point | Attributed to | Evidence |
+5. QA attribution (reference/qa-attribution.md)
+| QA item | Point | Category | Check | Evidence |
+Totals: story-gap · rule-not-cited · development · environment · design · out-of-story-scope · content-data · unclassified
 
-5. Registry candidates
+6. Patch per story (criterion → corrected text, for the writer once the ticket is named)
+
+7. Registry candidates
 | Lesson | Applies when | Evidence | New or repeat of L-… |
 
-6. To check (low confidence)
+8. Missing checks · Missing inputs
 
-7. Previous audit comparison (if any)
+9. To check (low confidence)
+
+10. Previous audit comparison (score, causes closed, causes new)
 ```
 
 Rules for the report:

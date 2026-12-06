@@ -60,15 +60,21 @@ governance:
   approver: ""
 
 audit:
+  mode: shadow                    # shadow = records and reports only, nothing written to wiki/registry/tracker | active
   weights: { blocks: 25, fix: 8, suggestion: 2 }
+  thresholds: { criteria_per_story: 20, lines_per_then: 8 }
   promote_after: 3                # repeats before a lesson is proposed as a rule
+  records:
+    location: ""                  # folder for audit records (reference/audit-record.md)
+  qa_ledger: ""                   # JSON Lines file with every QA point seen (skills/sa-qa)
   reports:
     storage: wiki                 # wiki | repo | local
-    location: ""                  # parent page or folder for audit reports
+    location: ""                  # parent page or folder for published audit reports (active mode)
 
 agents:
   enabled: true
   routing:
     audit_collector: haiku
     story_auditor: opus
+    story_auditor_batch: sonnet   # level-1 batches inside a feature audit
     qa_classifier: haiku

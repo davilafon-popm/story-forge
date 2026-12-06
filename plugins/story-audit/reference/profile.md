@@ -4,6 +4,8 @@ story-audit reads the same team profile as story-forge, so a team that uses both
 
 ## Finding the profile
 
+In Claude desktop or Cowork the profile usually lives in a folder on the user's computer: read it with the computer tools (connected folders). Subagents cannot read it; the main conversation copies what they need into the audit package (`reference/audit-package.md`).
+
 1. A path the user gives.
 2. `story-forge.profile.yaml` in the working folder (or the folder the user connected).
 3. Any other `*.profile.yaml` there (for example a private company profile). If several exist, ask once which one.
@@ -24,8 +26,8 @@ A real profile holds sites, project keys and page ids: it is private and is neve
 | `markets[].findings` | Findings registry storage and location |
 | `markets[].data` | Market facts checked in the stories |
 | `governance` | Who approves lessons and rules |
-| `audit` | Weights, promotion threshold, report location |
-| `agents.routing` | Model per subagent (`audit_collector`, `story_auditor`, `qa_classifier`) |
+| `audit` | Mode (shadow/active), weights, thresholds, promotion threshold, records, QA ledger and report locations |
+| `agents.routing` | Model per subagent (`audit_collector`, `story_auditor`, `story_auditor_batch`, `qa_classifier`) |
 
 ## Channels
 

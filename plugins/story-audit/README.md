@@ -8,9 +8,18 @@ Audits the precision and effectiveness of user stories, and feeds what it learns
 | 1 · Story | `sa-story` | Contradictions inside the story, channel purity, traceability, testability, vague words, applicable lessons |
 | 2 · Feature in one channel | `sa-feature` | Gaps, overlaps, shared elements described differently, scope moved or lost between sprints, QA findings caused by stories |
 | 3 · Across channels | `sa-channels` | Same business rules in mobile and web; contradiction vs accepted channel difference |
-| Learning loop | `sa-findings` | Findings registry: candidates, approval, promotion to rules, retirement, effectiveness trend |
+| QA intake | `sa-qa` | Every QA point in a ledger, attributed to one cause, with the stories to re-audit |
+| Learning loop | `sa-findings` | Findings registry: candidates, approval, promotion to rules and catalog checks, retirement, effectiveness trend |
 
-Subagents: `audit-collector` (Haiku), `story-auditor` (Opus, fresh context), `qa-classifier` (Haiku).
+Subagents: `audit-collector` (Haiku), `story-auditor` (Opus; Sonnet for level-1 batches; fresh context, never attributes QA), `qa-classifier` (Haiku; the only place QA is attributed). Every subagent receives an audit package (`reference/audit-package.md`), never just a ticket key.
+
+## Check catalog
+
+All checks have stable IDs (`reference/check-catalog.md`, Q-01 to Q-41) with the moment they apply (draft, published, feature, channels), a default severity and a type. story-forge carries an identical copy, so its lint runs the "draft" checks with the same IDs.
+
+## Shadow mode
+
+`audit.mode: shadow` (the default until the auditor is calibrated) writes only audit records and reports; nothing goes to the wiki, the registry or the tracker. Readiness gates: repeatability ≥ 0.9 on five stories run twice, and the Product Owner accepts ≥ 80 % of blocking findings.
 
 ## How it learns
 
@@ -26,7 +35,7 @@ See [docs/integration.md](../../docs/integration.md).
 
 ## Scoring
 
-The score is a fixed formula, not a model opinion: `100 − Σ weight(severity)` (blocks 25, fix 8, suggestion 2); any blocking finding fails the story. `scripts/score.py` computes it. Details in `reference/scoring.md`.
+The score is a fixed formula, not a model opinion: findings grouped by root cause, weighted by severity (blocks 25, fix 8, suggestion 2) and spread over the story's size: `100 − 10 × penalty ÷ max(criteria, 5)`; any blocking cause fails the story. `scripts/score.py` also compares two runs (repeatability) and summarizes effectiveness over audit records. Details in `reference/scoring.md`.
 
 ## Not in scope
 

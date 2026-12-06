@@ -17,10 +17,11 @@ This repository publishes two plugins in one marketplace. Install one, the other
 
 ## What they share
 
-Two things, both optional and both owned by the team, not by either plugin:
+Three things, all optional and owned by the team, not by either plugin:
 
 1. **The team profile** (`story-forge.profile.yaml`). story-audit reads the same file. The sections only one plugin needs are ignored by the other (`publishing` by story-audit; `audit` by story-forge).
-2. **The findings registry**, one per market (`markets[].findings`), with the format in `reference/findings-format.md`. Both plugins carry an identical copy of that file; a test keeps them equal.
+2. **The check catalog** (`reference/check-catalog.md`, identical in both plugins): story-forge's lint runs its "draft" checks and story-audit runs all of them, with the same IDs.
+3. **The findings registry**, one per market (`markets[].findings`), with the format in `reference/findings-format.md`. Both plugins carry an identical copy of that file; a test keeps them equal.
 
 ## The loop
 

@@ -2,6 +2,25 @@
 
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## story-audit 0.2.0 and story-forge 0.5.0 — 2026-12-06
+
+Changes from the first real pilot (one story, two QA reviews) and its evaluation.
+
+### Added
+
+- **Shared check catalog** `reference/check-catalog.md` (identical in both plugins, checked by tests): stable IDs Q-01 to Q-41 with moment (draft, published, feature, channels), default severity, type, "severity by impact" and confidence definitions. New checks: reachability (Q-08), literal or catalog messages (Q-19), language (Q-20), input/output formats (Q-21), rule status (Q-14), missing services (Q-13), "given" is the prior state (Q-04), actor coherence separated from channel purity (Q-09, Q-10), and one image per criterion — widen the criterion instead of repeating an image (Q-12).
+- **story-audit `sa-qa`**: QA intake that records every QA point in a ledger, attributes it and lists stories to re-audit.
+- **QA attribution** (`reference/qa-attribution.md`): one category per point — story-gap, rule-not-cited (counts half), development, environment, design, out-of-story-scope, content-data, unclassified — owned only by `qa-classifier`.
+- **Audit package** (`reference/audit-package.md`): what every subagent receives (plugin root, profile extract, rules with status, whole registry, design evidence, story and QA with replies, previous audit). Profiles on the user's computer are read by the main conversation, not by subagents.
+- **Audit records** (`reference/audit-record.md`) and **shadow mode** (`audit.mode`): records only, nothing written to wiki, registry or tracker until the auditor is calibrated.
+- **Six evaluation cases** in `plugins/story-audit/evals/`.
+
+### Changed
+
+- **Score v2** (`scripts/score.py`): findings grouped by root cause and spread over the story's size (`100 − 10 × penalty ÷ max(criteria, 5)`), so long stories no longer score 0; `--compare` measures repeatability between two runs; `--summary` reports effectiveness over records.
+- Level 2 audits only stories changed since their last record, in batches, with Sonnet for level-1 batches and Opus for cross-story checks; level 3 proposes accepted differences when no table exists.
+- story-forge 0.5.0: `sf-lint` and `story-reviewer` run the catalog's "draft" checks and cite their IDs.
+
 ## story-audit 0.1.0 and story-forge 0.4.0 — 2026-12-05
 
 ### Added

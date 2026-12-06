@@ -2,7 +2,7 @@
 
 **Historias de usuario casi finales a partir de requerimientos y diseños — en cualquier idioma y con cualquier gestor de tickets, wiki y herramienta de diseño.**
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (story-forge 0.4.0 · story-audit 0.1.0)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (story-forge 0.5.0 · story-audit 0.2.0)
 
 story-forge es un método para product owners, empaquetado como plugin de Claude. Convierte un ticket, su requerimiento y su diseño en una historia detallada con criterios de aceptación numerados, servicios nombrados, una imagen del diseño bajo cada criterio y los estándares de tu equipo aplicados. Después la revisa, la publica en el ticket que indiques y aprende de los bugs de cada sprint.
 

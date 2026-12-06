@@ -13,7 +13,7 @@ The format, lifecycle and rules are in `reference/findings-format.md`. The regis
 
 ## Operations
 
-**Add candidates** (from `sa-audit`, a retro, or a correction log)
+**Add candidates** (from `sa-audit`, a retro, or a correction log). In shadow mode (`audit.mode`), only when the Product Owner asks to move specific candidates from the audit records to the registry.
 1. Apply the genericity test; drop one-offs.
 2. Search the registry for the same lesson (same meaning, not same words). Repeat → add evidence, increase Repeats; new → append a `candidate` row with the next code.
 3. Show the Product Owner what was added before writing, in one table.
@@ -22,7 +22,7 @@ The format, lifecycle and rules are in `reference/findings-format.md`. The regis
 List `candidate` rows with evidence and a recommendation (approve, reword, reject as one-off). Apply only the decisions the Product Owner gives in the conversation; write the date and reason in `Decision`.
 
 **Promote**
-For `approved` rows with Repeats ≥ `audit.promote_after` (default 3), propose the rule text for the market's knowledge base (writing rule or standard behavior, in the page's format) and the lint check wording. Apply to the knowledge base only with approval and following `governance`; then set the row to `rule` with the rule's name.
+For `approved` rows with Repeats ≥ `audit.promote_after` (default 3), propose the rule text for the market's knowledge base (writing rule or standard behavior, in the page's format) and, when no check covers it, a new check for `reference/check-catalog.md` (next free ID) so the writer's lint and the audit both run it in their next versions. Apply to the knowledge base only with approval and following `governance`; then set the row to `rule` with the rule's name.
 
 **Retire**
 Propose retiring lessons covered by a newer rule or no longer valid; apply with approval.
@@ -31,6 +31,6 @@ Propose retiring lessons covered by a newer rule or no longer valid; apply with 
 From a correction log, a retro output or a list of QA reviews: extract lessons, run Add candidates. Lessons the Product Owner already approved elsewhere can enter as `approved` with that decision's date.
 
 **Effectiveness**
-From past audit reports: per feature and sprint, QA points due to the stories, stories passing, open contradictions; say whether the trend improves.
+Run `python -I scripts/score.py --summary <records folder>` (`reference/scoring.md`) and compare with the previous summary: QA points due to stories, stories passing, open blocking causes, acceptance rate; say whether the trend improves.
 
 Write to the registry with the rules in `reference/findings-format.md` (read first, keep other rows, append, never renumber). If `ai_mentions_allowed` is false, nothing written mentions Claude or AI tools.

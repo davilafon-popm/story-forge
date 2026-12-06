@@ -1,44 +1,41 @@
-# Scoring and effectiveness
+# Scoring, repeatability and effectiveness
 
-The model finds and explains; the score is computed by a fixed formula so it is repeatable. Run `python -I scripts/score.py <findings.json>` (plugin-root path) or apply the same formula by hand when no shell is available.
+The model finds and explains; numbers come from `scripts/score.py` (plugin-root path), so they are repeatable. Run it with `python -I`. Input: audit records (`reference/audit-record.md`).
 
-## Story score
+## Story score (v2)
 
-```
-score = max(0, 100 − Σ weight(severity))   for findings with confidence high or medium
-weights (default, overridable in the profile under audit.weights):
-  blocks 25 · fix 8 · suggestion 2
-```
+1. Ignore findings with `confidence: low` (they go to "To check") and findings the Product Owner rejected.
+2. Group the rest by `root_cause`; each cause counts once, with the highest severity among its findings.
+3. `penalty = Σ weight(severity)` over causes — weights from `audit.weights` (default blocks 25 · fix 8 · suggestion 2).
+4. `score = max(0, round(100 − 10 × penalty ÷ max(criteria, 5)))` — the penalty is spread over the story's size, so a long, mostly sound story is not scored like a broken short one.
+5. The story **passes** only if no blocking cause remains, whatever the score.
 
-- A story with any `blocks` finding does **not pass**, whatever its score.
-- Low-confidence findings go to a "To check" list and do not change the score.
-- Findings the Product Owner rejects during review are removed and recorded (see Calibration).
+Examples: 20 criteria and one `fix` → 96. Five criteria and one `blocks` → 50 (and does not pass).
 
-## Feature and channel results
+## Repeatability
 
-- Feature (level 2): list contradictions, gaps and moved scope; report the mean story score and the share of QA points attributed to stories.
-- Channels (level 3): count contradictions, accepted differences and unverified items.
+`score.py --compare A.json B.json` (two runs of the same story) returns:
 
-## Effectiveness (per feature and sprint)
+- `blocking_agreement` — overlap of blocking findings, matched by check ID and criteria (Jaccard).
+- `all_findings_agreement` — the same for every counted finding.
+- `qa_agreement` — share of QA points with the same category in both runs, and the disagreements.
 
-| Measure | Formula |
+Readiness gate: blocking agreement ≥ 0.9 and QA agreement ≥ 0.9 on five stories run twice.
+
+## Effectiveness
+
+`score.py --summary <records folder>` uses the latest record of each story:
+
+| Measure | Meaning |
 | --- | --- |
-| QA points due to the story | story-attributed QA points ÷ all classified QA points |
-| Rule compliance | stories without `blocks` ÷ stories audited |
-| Traceability | criteria with correct image + named sources ÷ criteria |
-| Open contradictions | count by level (story · feature · channels), minus accepted differences |
+| `passing` / `stories` | Stories without blocking causes |
+| `mean_score` | Mean story score |
+| `qa_due_to_stories` | Σ weights of QA points (`story-gap` 1, `rule-not-cited` 0.5) ÷ classified QA points (`reference/qa-attribution.md`) |
+| `open_blocking` | Blocking causes still open |
+| `acceptance_rate` | Findings the Product Owner accepted ÷ findings decided — the auditor's precision |
 
-Compare with the previous audit of the same feature: the loop works if QA points due to the story fall over time.
+The loop works when `qa_due_to_stories` falls sprint after sprint and `acceptance_rate` stays high.
 
 ## Calibration
 
-Every finding the Product Owner accepts or rejects is recorded with the audit (finding code, decision). Over time this gives the auditor's precision per check. A rejected finding that was clearly wrong becomes a regression case in `evals/` with the story text and the expected result, so the next version does not repeat it.
-
-## findings.json (input of score.py)
-
-```json
-{"story": "ABC-123", "weights": {"blocks": 25, "fix": 8, "suggestion": 2},
- "findings": [{"id": "F1", "severity": "fix", "confidence": "high", "decision": "accepted"}]}
-```
-
-`decision` is optional (`accepted`, `rejected`, or absent while pending). Rejected findings are ignored.
+The Product Owner's accept/reject decisions live in the records (`decision`). A rejected finding that was clearly wrong becomes a case in `evals/` (story text + expected result) so later versions do not repeat it.
