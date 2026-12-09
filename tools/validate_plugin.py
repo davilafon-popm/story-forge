@@ -29,6 +29,11 @@ for mf in [root / ".claude-plugin" / "marketplace.json"] + [p / ".claude-plugin"
         data = json.loads(mf.read_text(encoding="utf-8"))
         if not re.fullmatch(r"[a-z0-9-]+", data.get("name", "")):
             errors.append(f"{mf}: name must be kebab-case")
+        texts = [data.get("description", ""), (data.get("metadata") or {}).get("description", "")]
+        texts += [e.get("description", "") for e in data.get("plugins", [])]
+        for text in texts:
+            if len(text) > 500:
+                errors.append(f"{mf}: a description is {len(text)} characters; the limit is 500")
     except Exception as e:
         errors.append(f"{mf}: {e}")
 

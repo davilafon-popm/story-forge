@@ -4,14 +4,14 @@
     "name": "David Dávila"
   },
   "metadata": {
-    "description": "Tool-agnostic, multi-language user story workflow for product owners: write stories (story-forge, this repository) and audit them (story-audit, in its own repository davilafon-popm/story-audit). Each plugin works alone; together they share a team profile, a check catalog and a findings registry."
+    "description": "The story ecosystem for product owners: write stories (story-forge, this repository), review them (story-audit) and check them on the running app (story-verify), each in its own repository. Install one, two or all three; they share a team profile, a check catalog, a defect taxonomy and a learning brief."
   },
   "plugins": [
     {
       "name": "story-forge",
       "source": "./plugins/story-forge",
       "description": "Write detailed user stories from requirements and designs, with scope precheck, review, publishing and sprint retros. Works with Jira, Azure DevOps, Linear, Confluence, Notion, Figma, Penpot and similar tools.",
-      "version": "0.5.1"
+      "version": "0.6.0"
     },
     {
       "name": "story-audit",
@@ -20,7 +20,16 @@
         "repo": "davilafon-popm/story-audit"
       },
       "description": "Audit user stories at three levels (story, feature across sprints in one channel, mobile vs web), score them with a fixed formula, attribute QA findings, and keep a findings registry that the story writer reads next time.",
-      "version": "0.2.0"
+      "version": "0.3.0"
+    },
+    {
+      "name": "story-verify",
+      "source": {
+        "source": "github",
+        "repo": "davilafon-popm/story-verify"
+      },
+      "description": "Verify acceptance criteria on the running mobile app with evidence per criterion, learn which mistakes keep repeating, and share them with the story ecosystem.",
+      "version": "0.3.0"
     }
   ]
 }

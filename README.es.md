@@ -2,11 +2,15 @@
 
 **Historias de usuario casi finales a partir de requerimientos y diseños — en cualquier idioma y con cualquier gestor de tickets, wiki y herramienta de diseño.**
 
-[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (story-forge 0.5.1 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.2.0)
+[English](README.md) · Licencia: [Apache 2.0](LICENSE) · Estado: versión inicial (story-forge 0.6.0 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.3.0 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.3.0)
 
 story-forge es un método para product owners, empaquetado como plugin de Claude. Convierte un ticket, su requerimiento y su diseño en una historia detallada con criterios de aceptación numerados, servicios nombrados, una imagen del diseño bajo cada criterio y los estándares de tu equipo aplicados. Después la revisa, la publica en el ticket que indiques y aprende de los bugs de cada sprint.
 
-## Novedades: story-audit tiene su propio repositorio
+## Novedades: el ecosistema de historias
+
+story-forge es ahora uno de tres plugins que funcionan solos y aprenden juntos: **story-forge** redacta, [story-audit](https://github.com/davilafon-popm/story-audit) revisa las historias y [story-verify](https://github.com/davilafon-popm/story-verify) comprueba la app funcionando. Instala uno, dos o los tres; este marketplace los ofrece todos. Lo que aprenden el auditor y el verificador —lecciones, y salvaguardas contra defectos que desarrollo repite— llega al redactor por un pequeño **resumen de aprendizaje** por mercado que se lee antes de cada borrador, para que las historias mejoren desde la primera versión. El contrato compartido (escenarios, almacenes, taxonomía de defectos, resumen y traspasos) está en [reference/ecosystem.md](plugins/story-forge/reference/ecosystem.md), idéntico en los tres repositorios.
+
+## story-audit tiene su propio repositorio
 
 story-audit ahora vive en [davilafon-popm/story-audit](https://github.com/davilafon-popm/story-audit). Este marketplace lo sigue ofreciendo y lo instala desde allá. Los dos repositorios comparten el catálogo de controles y el formato del registro de hallazgos, y una verificación en cada uno mantiene las copias idénticas.
 

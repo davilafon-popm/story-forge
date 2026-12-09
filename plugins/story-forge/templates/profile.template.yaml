@@ -73,9 +73,11 @@ markets:
         detect_by: { component: "", title_prefix: "" }
         design_file: ""
 
-    findings:                     # findings registry shared with story-audit (reference/findings-format.md)
+    findings:                     # findings registry shared with story-audit and story-verify (reference/findings-format.md)
       storage: wiki               # wiki | repo | local
       location: ""                # page id/URL or file path; empty = lessons are not kept
+    learning:
+      brief: ""                   # learning brief the writer reads first (reference/ecosystem.md); written by story-audit / story-verify
 
     design:
       tool: figma                 # figma | penpot | sketch | adobe-xd | other

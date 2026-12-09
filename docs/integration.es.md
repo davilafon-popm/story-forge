@@ -2,6 +2,8 @@
 
 [English](integration.md) · Nuevo en story-forge 0.4.0 / story-audit 0.1.0
 
+> El ecosistema completo —story-forge, story-audit y story-verify, los escenarios que usan uno, dos o los tres, los almacenes compartidos y el resumen de aprendizaje— está en [reference/ecosystem.md](../plugins/story-forge/reference/ecosystem.md). Esta página cubre redactar y auditar juntos.
+
 story-forge y story-audit viven en repositorios separados ([story-forge](https://github.com/davilafon-popm/story-forge), [story-audit](https://github.com/davilafon-popm/story-audit)). Puedes instalar uno, el otro o los dos; el marketplace de story-forge ofrece ambos, y story-audit tiene además el suyo (`/plugin marketplace add davilafon-popm/story-audit`).
 
 | Quieres | Instala | Obtienes |

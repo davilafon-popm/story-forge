@@ -2,6 +2,13 @@
 
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## story-forge 0.6.0 — 2026-12-09 · the story ecosystem
+
+- `reference/ecosystem.md` (shared word for word with story-audit and story-verify): scenarios with one, two or three members, shared stores, one defect taxonomy with the safeguard each story must state, the learning brief and the handoffs.
+- The source reader reads the market's **learning brief** first (`markets[].learning.brief`): approved lessons and guards against repeated defects; the writer applies them and lists them in "Previous findings applied"; the lint checks them. Without a brief, it reads the findings registry as before.
+- The marketplace lists story-verify (from its own repository) and story-audit 0.3.0.
+- `tools/check_shared_contracts.py` compares every shared file with every repository that carries it; the validator checks the 500-character description limit.
+
 ## story-forge 0.5.1 — 2026-12-06 · story-audit moves to its own repository
 
 - story-audit now lives in [davilafon-popm/story-audit](https://github.com/davilafon-popm/story-audit). This marketplace lists it with a GitHub source, so `/plugin install story-audit@story-forge` keeps working.

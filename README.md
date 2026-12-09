@@ -2,11 +2,15 @@
 
 **Write near-final user stories from requirements and designs — in any language, with any tracker, wiki and design tool.**
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.5.1 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.2.0)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.6.0 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.3.0 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.3.0)
 
 story-forge is a method for product owners, packaged as a Claude plugin. It turns a ticket, its requirement page and its design into a detailed user story with numbered acceptance criteria, named services, one design image per criterion and your team's standards applied. Then it reviews the story, publishes it into the ticket you name, and learns from each sprint's bugs.
 
-## What's new: story-audit has its own repository
+## What's new: the story ecosystem
+
+story-forge is now one of three plugins that work alone and learn together: **story-forge** writes, [story-audit](https://github.com/davilafon-popm/story-audit) reviews the stories, [story-verify](https://github.com/davilafon-popm/story-verify) checks the running app. Install one, two or all three; this marketplace lists all of them. What the auditor and the verifier learn — lessons, and safeguards against defects developers keep repeating — reaches the writer through a small **learning brief** per market, read before every draft, so stories improve from the first version. The shared contract (scenarios, stores, defect taxonomy, brief, handoffs) is [reference/ecosystem.md](plugins/story-forge/reference/ecosystem.md), identical in the three repositories.
+
+## story-audit has its own repository
 
 story-audit now lives in [davilafon-popm/story-audit](https://github.com/davilafon-popm/story-audit). This marketplace still lists it and installs it from there. Both repositories share the check catalog and the findings registry format, and a check in each one keeps the copies identical.
 

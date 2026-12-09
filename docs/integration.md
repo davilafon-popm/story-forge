@@ -2,6 +2,8 @@
 
 [Español](integration.es.md) · Added in story-forge 0.4.0 / story-audit 0.1.0
 
+> The whole ecosystem — story-forge, story-audit and story-verify, the scenarios that use one, two or three of them, the shared stores and the learning brief — is described in [reference/ecosystem.md](../plugins/story-forge/reference/ecosystem.md). This page covers writing and auditing together.
+
 story-forge and story-audit live in separate repositories ([story-forge](https://github.com/davilafon-popm/story-forge), [story-audit](https://github.com/davilafon-popm/story-audit)). Install one, the other, or both; story-forge's marketplace lists both, and story-audit also has its own (`/plugin marketplace add davilafon-popm/story-audit`).
 
 | You want to | Install | You get |
