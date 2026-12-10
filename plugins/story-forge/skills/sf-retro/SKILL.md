@@ -22,14 +22,16 @@ Bugs that were cancelled or rejected, and long comment threads, usually reveal a
 2. **Collect bugs** of the period in the market's projects. For each: summary, status, resolution and the related story (prefer an explicit link; else a mention in the text; count bugs without a link and report it, to follow up the practice with QA). Read comments only for cancelled, rejected or won't-fix bugs and those with three or more comments.
 3. **Classify** each bug with evidence (status or a short comment fragment with author and date):
 
-| Type | Signal | Produces |
-|---|---|---|
-| Development defect | Fixed and the story defined it well | Nothing |
-| Story gap | Cancelled/rejected as "not defined", or debate about expected behavior | New rule or To-be-defined |
-| Existing rule not applied | An Active rule already covered it | Note to reinforce rule *Apply standard behaviors* or fix the story |
-| Decision taken | Comments show someone with authority decided | To-be-defined → Active, or new rule |
-| Design mismatch | Design and build differ | Only if it repeats across flows |
-| Service/backend | Service or data failure | Only if it reveals an undefined error state |
+| Type | Signal | Defect code (`reference/ecosystem.md`) | Produces |
+|---|---|---|---|
+| Development defect | Fixed and the story defined it well | the matching `D-*` | Nothing for the story; counts towards development patterns |
+| Story gap | Cancelled/rejected as "not defined", or debate about expected behavior | `S-GAP`, `S-VAGUE`, `S-AMBIGUOUS` or `S-NOT-OBSERVABLE` | New rule or To-be-defined |
+| Existing rule not applied | An Active rule already covered it | `S-RULE` | Note to reinforce rule *Apply standard behaviors* or fix the story |
+| Decision taken | Comments show someone with authority decided | `S-GAP` | To-be-defined → Active, or new rule |
+| Design mismatch | Design and build differ | `S-DESIGN` (story) or `D-STATE`/`D-TEXT` (build) | Only if it repeats across flows |
+| Service/backend | Service or data failure | `E-SERVICE` or `E-DATA` | Only if it reveals an undefined error state |
+
+   Every bug gets one type **and** one defect code, the same codes story-audit gives QA points and story-verify gives verification results, so the ecosystem counts the same thing.
 
    Without enough evidence: "unclassified". If the Agent tool exists, classify in parallel batches of 10–15 with the `bug-classifier` subagent (model from `agents.routing.bug_classifier`); you review and write the rules.
 4. **Story corrections.** For stories the PO created in the period, compare the first and current description (change history). Keep only corrections that would repeat (pendings resolved by design or a standard pattern, texts changed to design literals, relations removed, edge criteria added).
@@ -38,7 +40,7 @@ Bugs that were cancelled or rejected, and long comment threads, usually reveal a
 ```
 Retro [period] — N bugs, M stories
 Bugs without story link: n of N
-Summary: x dev defects · y story gaps · z rules not applied · w unclassified
+Summary: x dev defects · y story gaps · z rules not applied · w unclassified · by code: D-… n, S-… n, E-… n
 Proposals: | # | Type | Page and section | Rule text | Evidence |
 Decisions needed (To-be-defined rules without a decision): 1. … → Recommended: …
 Stories to fix (optional): …

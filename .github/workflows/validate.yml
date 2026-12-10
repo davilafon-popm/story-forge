@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -30,6 +33,13 @@ jobs:
         run: python tools/check_references.py
       - name: Shared contracts with story-audit
         run: python tools/check_shared_contracts.py --strict
+      - name: Marketplace versions (warning on push, strict on release)
+        run: |
+          if [ "${{ github.event_name }}" = "release" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python tools/check_marketplace_versions.py --strict
+          else
+            python tools/check_marketplace_versions.py --warn-only
+          fi
       - name: Sensitive data scan
         run: python tools/sanitize_check.py
       - name: Python lint

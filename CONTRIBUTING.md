@@ -42,6 +42,12 @@ story-forge follows [semantic versioning](https://semver.org/). While in 0.x:
 
 Every release updates `CHANGELOG.md`, the `version` in both manifests (`.claude-plugin/marketplace.json` and `plugins/story-forge/.claude-plugin/plugin.json`) and gets a git tag `vX.Y.Z` with a GitHub release.
 
+## Releasing
+
+`python tools/release.py --evals` runs every check (structure, paths, shared contracts in strict mode, sensitive data, ruff, pytest, `claude plugin validate`, `claude plugin eval`, the marketplace versions) and builds `dist/story-forge.plugin` from the last commit; the same commit always gives the same bytes. With `--publish` and an authenticated `gh` it creates the release `vX.Y.Z` with that file; otherwise it prints the manual steps.
+
+The shared files (`reference/ecosystem.md`, `reference/findings-format.md`, `reference/check-catalog.md`, `tools/check_shared_contracts.py`, `tools/release.py`) change in every repository of the ecosystem in the same release. CI only warns about differences on push, because the repositories are published one after another, and fails on the release.
+
 ## Proposing a knowledge-base rule
 
 Open an issue with the "Rule proposal" template: the rule, the bug pattern it prevents (generic), proposed status and section.

@@ -42,6 +42,12 @@ story-forge sigue [versionado semántico](https://semver.org/lang/es/). Mientras
 
 Cada versión actualiza `CHANGELOG.md`, la `version` en ambos manifiestos (`.claude-plugin/marketplace.json` y `plugins/story-forge/.claude-plugin/plugin.json`) y lleva un tag `vX.Y.Z` con su release en GitHub.
 
+## Publicar una versión
+
+`python tools/release.py --evals` corre todas las verificaciones (estructura, rutas, contratos compartidos en modo estricto, datos sensibles, ruff, pytest, `claude plugin validate`, `claude plugin eval` y las versiones del marketplace) y arma `dist/story-forge.plugin` desde el último commit; el mismo commit siempre da los mismos bytes. Con `--publish` y `gh` autenticado crea el release `vX.Y.Z` con ese archivo; si no, imprime los pasos manuales.
+
+Los archivos compartidos (`reference/ecosystem.md`, `reference/findings-format.md`, `reference/check-catalog.md`, `tools/check_shared_contracts.py`, `tools/release.py`) cambian en todos los repositorios del ecosistema en la misma versión. En cada push el CI solo avisa de diferencias, porque los repositorios se publican uno tras otro; en el release falla.
+
 ## Proponer una regla para la base de conocimiento
 
 Abre un issue con la plantilla "Rule proposal": la regla, el patrón de bug que evita (genérico), el estado propuesto y la sección.

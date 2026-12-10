@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 — 2026-12-09
+
+Integrity, speed and the ecosystem.
+
+- New skill `sf-migrate-channel`: migrates a batch of stories between channels (mobile ↔ web) with one round of differences, the accepted differences of the profile and a channel comparison suggested to story-audit.
+- `sf-retro` and `bug-classifier` give every bug a defect code of `reference/ecosystem.md`, so retros, audits and verifications count the same thing.
+- `sources-reader` keeps a knowledge-base cache per page version; `sf-publish` and `sf-write-story` move long browser and image instructions to `reference/publish-strategies.md` and `reference/story-images.md` (shorter skills, faster loading).
+- `tools/check_marketplace_versions.py` checks that the marketplace lists the current version of each plugin; `tools/release.py` (shared) runs every check and builds a deterministic `.plugin`. CI warns about shared-contract differences on push and is strict on releases.
+- Marketplace: story-audit 0.4.0, story-verify 0.4.0.
+
 All notable changes are listed here. Versioning policy: see [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ## story-forge 0.6.0 — 2026-12-09 · the story ecosystem

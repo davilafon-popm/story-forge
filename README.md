@@ -2,7 +2,7 @@
 
 **Write near-final user stories from requirements and designs — in any language, with any tracker, wiki and design tool.**
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.6.0 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.3.0 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.3.0)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.7.0 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.4.0 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.4.0)
 
 story-forge is a method for product owners, packaged as a Claude plugin. It turns a ticket, its requirement page and its design into a detailed user story with numbered acceptance criteria, named services, one design image per criterion and your team's standards applied. Then it reviews the story, publishes it into the ticket you name, and learns from each sprint's bugs.
 
@@ -60,6 +60,7 @@ Each story also comes with a **decisions table** (what was decided and from whic
 | Review | `sf-lint` | Findings per criterion with severity and fix |
 | Publish | `sf-publish` | The story in the ticket, images under each criterion |
 | Research | `sf-research` | External facts with sources (regulation, practices, docs) |
+| Migrate | `sf-migrate-channel` | A batch of stories moved between mobile and web, with one round of differences |
 | Learn | `sf-retro` | New rules for your knowledge base from the sprint's bugs |
 | Orchestrate | `sf-workflow` | All of the above, with subagents and the right model per step |
 
