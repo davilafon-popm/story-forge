@@ -25,6 +25,24 @@ Three things, all optional and owned by the team, not by either plugin:
 2. **The check catalog** (`reference/check-catalog.md`, identical in both repositories): story-forge's lint runs its "draft" checks and story-audit runs all of them, with the same IDs.
 3. **The findings registry**, one per market (`markets[].findings`), with the format in `reference/findings-format.md`. Both plugins carry an identical copy of that file; `tools/check_shared_contracts.py` in each repository keeps them equal.
 
+## Contract versions and compatibility
+
+Every shared contract carries a version in its title (`(v1)`) and is checked word for word in CI by `tools/check_shared_contracts.py`. A breaking change to a contract raises its version and ships in every repository that carries it in the same release.
+
+| Contract | Version | story-forge | story-audit | story-verify |
+| --- | --- | --- | --- | --- |
+| `reference/ecosystem.md` | v1 | 0.6.0+ | 0.3.0+ | 0.3.0+ |
+| `reference/findings-format.md` | v1 | 0.4.0+ | 0.1.0+ | 0.3.0+ |
+| `reference/check-catalog.md` | v1 | 0.5.0+ | 0.2.0+ | — |
+| Audit record (`record_version`) | 1 | — | 0.2.0+ | schema only, 0.4.0+ |
+| Verification record (`record_version`) | 2 | — | reads 0.4.0+ | 0.2.0+ (reads v1) |
+| QA ledger line | 1 | — | 0.2.0+ | reads 0.2.0+ |
+| JSON schemas (`reference/schemas/`) | 1 | — | 0.4.0+ | 0.4.0+ |
+| `scripts/build_brief.py`, `scripts/schema_check.py` | — | — | 0.4.0+ | 0.4.0+ |
+| `tools/check_shared_contracts.py`, `tools/release.py` | — | 0.7.0+ | 0.4.0+ | 0.4.0+ |
+
+Tested together: story-forge 0.7.1, story-audit 0.4.1, story-verify 0.4.0.
+
 ## The loop
 
 1. story-audit (`sa-audit`) audits stories and QA reviews and adds **candidate** lessons to the registry. story-forge's retro (`sf-retro`) and lint can add candidates too.

@@ -2,7 +2,7 @@
 
 **Write near-final user stories from requirements and designs — in any language, with any tracker, wiki and design tool.**
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.7.0 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.4.0 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.4.0)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (story-forge 0.7.1 · [story-audit](https://github.com/davilafon-popm/story-audit) 0.4.1 · [story-verify](https://github.com/davilafon-popm/story-verify) 0.4.0)
 
 story-forge is a method for product owners, packaged as a Claude plugin. It turns a ticket, its requirement page and its design into a detailed user story with numbered acceptance criteria, named services, one design image per criterion and your team's standards applied. Then it reviews the story, publishes it into the ticket you name, and learns from each sprint's bugs.
 

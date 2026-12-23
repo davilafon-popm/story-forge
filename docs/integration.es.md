@@ -25,6 +25,24 @@ Tres cosas, todas opcionales y de tu equipo, no de un plugin:
 2. **El catálogo de chequeos** (`reference/check-catalog.md`, idéntico en los dos repositorios): el lint de story-forge corre los chequeos de "borrador" y story-audit los corre todos, con los mismos identificadores.
 3. **El registro de hallazgos**, uno por mercado (`markets[].findings`), con el formato de `reference/findings-format.md`. Los dos plugins llevan una copia idéntica de ese archivo y `tools/check_shared_contracts.py`, en cada repositorio, verifica que sigan iguales.
 
+## Versiones de los contratos y compatibilidad
+
+Cada contrato compartido lleva su versión en el título (`(v1)`) y el CI lo compara palabra por palabra con `tools/check_shared_contracts.py`. Un cambio incompatible sube la versión del contrato y se publica en la misma versión de todos los repositorios que lo llevan.
+
+| Contrato | Versión | story-forge | story-audit | story-verify |
+| --- | --- | --- | --- | --- |
+| `reference/ecosystem.md` | v1 | 0.6.0+ | 0.3.0+ | 0.3.0+ |
+| `reference/findings-format.md` | v1 | 0.4.0+ | 0.1.0+ | 0.3.0+ |
+| `reference/check-catalog.md` | v1 | 0.5.0+ | 0.2.0+ | — |
+| Registro de auditoría (`record_version`) | 1 | — | 0.2.0+ | solo el esquema, desde 0.4.0 |
+| Registro de verificación (`record_version`) | 2 | — | lo lee desde 0.4.0 | 0.2.0+ (lee v1) |
+| Línea del registro de QA | 1 | — | 0.2.0+ | lo lee desde 0.2.0 |
+| Esquemas JSON (`reference/schemas/`) | 1 | — | 0.4.0+ | 0.4.0+ |
+| `scripts/build_brief.py`, `scripts/schema_check.py` | — | — | 0.4.0+ | 0.4.0+ |
+| `tools/check_shared_contracts.py`, `tools/release.py` | — | 0.7.0+ | 0.4.0+ | 0.4.0+ |
+
+Probadas juntas: story-forge 0.7.1, story-audit 0.4.1, story-verify 0.4.0.
+
 ## El ciclo
 
 1. story-audit (`sa-audit`) audita historias y revisiones de QA y agrega lecciones **candidatas** al registro. La retro (`sf-retro`) y el lint de story-forge también pueden agregarlas.
